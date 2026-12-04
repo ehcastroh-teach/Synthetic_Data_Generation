@@ -3,6 +3,7 @@ name = "synthetic-data-generation"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
     "graphviz>=0.20",
     "matplotlib>=3.7",

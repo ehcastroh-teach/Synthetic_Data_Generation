@@ -130,6 +130,12 @@ Seed datasets represent anonymized, illustrative records modeled after a non-pro
 
 ---
 
+## License
+
+Code is licensed under MIT (see `LICENSE`). Lesson text, diagrams and images are licensed under CC BY 4.0 (see `LICENSE-CONTENT`). Third-party data and materials stay under their original terms, noted in Credits.
+
+---
+
 ## Contact and feedback
 
 These materials are actively maintained. Bug reports and suggestions belong on the relevant repository's issue tracker. For anything about the organization itself - new topics, collaboration, general feedback - reach out via web site or LinkedIn.
