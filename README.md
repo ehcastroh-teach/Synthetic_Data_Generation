@@ -2,6 +2,8 @@
 
 This repository teaches self-learners two complementary strategies for generating synthetic tabular data. The first approach treats a small, domain-specific seed CSV as an empirical distribution and bootstraps a larger dataset from it using custom pandas/NumPy sampling functions - then puts that data to work on real classification and regression problems. The second approach uses scikit-learn's built-in dataset generators (`make_regression`, `make_classification`, `make_blobs`, `make_circles`) to produce benchmark problems with fully controlled statistical properties, which lets you study how an algorithm behaves as a function of noise, class separation, or cluster geometry rather than real-world messiness.
 
+Start with `01_synthetic_data_generation_applied.ipynb`; `02` is independent and can be read in either order. You can read the notebooks on GitHub without installing anything.
+
 ## Learning Objectives
 
 - Bootstrap a large synthetic dataset from a small seed CSV by writing type-aware column generators (binary, integer, float, categorical string) and composing them into a single pandas DataFrame
@@ -23,7 +25,7 @@ This repository teaches self-learners two complementary strategies for generatin
 | `synthetic_data_generation_sklearn_homework.ipynb` | Homework companion to Notebook 2 - guided exercises on the sklearn generators |
 | `data_seeds/intern_dropouts_seed.csv` | 20-row seed of illustrative intern-dropout records; columns include Distance, GPA, Class, Gender, Ethnicity, Low-income, Sector, and Churned |
 | `data_seeds/donation_history_seed.csv` | 20-row seed of illustrative donation-history records; columns include Quarter, Year, Method, Luncheon, Parent, Alumni, Board, and Amount |
-| `requirements.txt` | Pinned Python package dependencies for reproducing the notebooks |
+| `pyproject.toml` / `uv.lock` | Pinned dependencies for reproducing the notebooks; install with `uv sync` |
 
 ## Workflow Diagram
 
@@ -71,29 +73,28 @@ This notebook approaches synthetic data from the opposite direction: instead of 
 
 ## How to Run
 
-Prerequisites: [Nix](https://nixos.org/download) with flakes enabled.
-
-This repo's Python environment is fully project-local - a `flake.nix` devShell provides Python and `uv`, and `uv` installs every dependency pinned in `pyproject.toml`/`uv.lock` into a `.venv` inside this directory. Nothing is installed system-wide.
+Prerequisites: Python 3.12+ and [uv](https://docs.astral.sh/uv/). `uv` installs every dependency pinned in `pyproject.toml`/`uv.lock` into a `.venv` inside this directory. Nothing is installed system-wide.
 
 ```bash
 # Clone the repository
 git clone https://github.com/ehcastroh-teach/Synthetic_Data_Generation.git
 cd Synthetic_Data_Generation
 
-# Enter the dev shell - this also runs `uv sync` automatically
-# the first time, creating .venv with every pinned dependency installed
-nix develop
+# Create .venv with every pinned dependency installed
+uv sync
 
-# Open the notebooks in order (Notebook 2 is independent and can be run first)
-uv run jupyter notebook 01_synthetic_data_generation_applied.ipynb
-uv run jupyter notebook 02_synthetic_data_generation_sklearn.ipynb
+# Launch JupyterLab, then open the notebooks in order
+# (Notebook 2 is independent and can be run first)
+uv run jupyter lab
+#   01_synthetic_data_generation_applied.ipynb
+#   02_synthetic_data_generation_sklearn.ipynb
 
 # Homework companions (after completing the lesson notebooks)
-uv run jupyter notebook synthetic_data_generation_applied_homework.ipynb
-uv run jupyter notebook synthetic_data_generation_sklearn_homework.ipynb
+#   synthetic_data_generation_applied_homework.ipynb
+#   synthetic_data_generation_sklearn_homework.ipynb
 ```
 
-If you don't use Nix, any Python 3.12+ environment with `uv` installed works the same way: run `uv sync` in place of `nix develop` and use the `uv run ...` commands above unchanged.
+**Optional - Nix:** If you use Nix with flakes enabled, a `flake.nix` devShell provides Python and `uv`. Run `nix develop` in place of the `uv sync` step above (it runs `uv sync` automatically the first time), then use the same `uv run ...` commands.
 
 Run cells top to bottom in each notebook. The data seed CSVs must remain at `data_seeds/intern_dropouts_seed.csv` and `data_seeds/donation_history_seed.csv` relative to the working directory. The two lesson notebooks are independent of each other.
 
